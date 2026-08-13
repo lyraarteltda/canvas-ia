@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Canvas de Negócio IA</title>
+  <meta name="description" content="Como funciona o Canvas de Negócio IA: gere o Business Model Canvas do seu negócio com IA e exporte como imagem.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f6f4'/%3E%3Crect x='5' y='5' width='9' height='9' rx='1.6' fill='%23ffe27a'/%3E%3Crect x='18' y='5' width='9' height='9' rx='1.6' fill='%23bcdcff'/%3E%3Crect x='5' y='18' width='9' height='9' rx='1.6' fill='%23ffc2b2'/%3E%3Crect x='18' y='18' width='9' height='9' rx='1.6' fill='%23cbedac'/%3E%3Ccircle cx='27' cy='5' r='3' fill='%232f6bff'/%3E%3C/svg%3E">
+  <style>
+    .about-nav { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px;
+      padding: 13px 22px; background: rgba(245,246,244,.9); backdrop-filter: blur(10px); border-bottom: 1.5px solid var(--line); }
+    .about-nav a { color: var(--marker-ink); text-decoration: none; font-weight: 700; font-size: .92rem; display: inline-flex; align-items: center; gap: 6px; }
+    .about-nav a:hover { text-decoration: underline; }
+    .about-wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 64px; }
+    .about-wrap h1 { font-size: 2.1rem; margin-bottom: 8px; }
+    .about-lede { font-size: 1.08rem; color: var(--ink-soft); margin-bottom: 28px; }
+    .about-card { background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .about-card h2 { font-size: 1.22rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .about-card h2 .badge { font-family: var(--mono); font-size: .68rem; color: #fff; background: var(--marker); border-radius: 6px; padding: 3px 8px; }
+    .about-card p { color: var(--ink-soft); margin-bottom: 10px; }
+    .about-card ul, .about-card ol { color: var(--ink-soft); padding-left: 22px; }
+    .about-card li { margin-bottom: 9px; }
+    .about-card strong { color: var(--ink); }
+    .steps { counter-reset: st; list-style: none; padding-left: 0; }
+    .steps li { position: relative; padding-left: 42px; margin-bottom: 16px; }
+    .steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: -2px;
+      width: 28px; height: 28px; border-radius: 8px; background: var(--marker); color: #fff; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; font-size: .9rem; box-shadow: 0 2px 0 var(--marker-ink); }
+    .byok-note { background: var(--marker-wash); border: 1.5px solid rgba(47,107,255,.28); border-radius: 12px; padding: 16px 18px; color: var(--ink-soft); }
+    .byok-note strong { color: var(--marker-ink); }
+    .live-url { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 700; color: var(--marker-ink); text-decoration: none; }
+    .live-url:hover { text-decoration: underline; }
+    .about-foot { text-align: center; color: var(--muted); font-size: .84rem; margin-top: 20px; }
+    .about-foot a { color: var(--ink-soft); }
+    .blocks-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+    .bl { display: flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--ink-soft); }
+    .bl .sw { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <nav class="about-nav">
+    <a href="index.html">← Voltar para a ferramenta</a>
+  </nav>
+
+  <div class="about-wrap">
+    <h1 class="gradient-text">Canvas de Negócio IA</h1>
+    <p class="about-lede">Transforme uma ideia em um <strong>Business Model Canvas</strong> completo — os 9 blocos que descrevem como o seu negócio cria, entrega e captura valor — montado por IA e pronto para editar, apresentar e baixar como imagem.</p>
+
+    <div class="about-card">
+      <h2><span class="badge">O QUÊ</span> O que esta ferramenta faz</h2>
+      <p>Você descreve seu negócio em poucas linhas e a IA preenche o <strong>Business Model Canvas</strong> (a metodologia de Alexander Osterwalder) — o mesmo quadro de estratégia usado em consultorias e programas de aceleração. O resultado aparece como uma <strong>parede de workshop</strong>: 9 blocos com post-its coloridos que você edita na hora.</p>
+      <div class="blocks-legend">
+        <div class="bl"><span class="sw" style="background:#ffd0e0"></span> Segmentos de Clientes</div>
+        <div class="bl"><span class="sw" style="background:#ffe27a"></span> Proposta de Valor</div>
+        <div class="bl"><span class="sw" style="background:#ffc2b2"></span> Canais</div>
+        <div class="bl"><span class="sw" style="background:#dcc9ff"></span> Relacionamento</div>
+        <div class="bl"><span class="sw" style="background:#cbedac"></span> Fontes de Receita</div>
+        <div class="bl"><span class="sw" style="background:#b6e8cd"></span> Recursos-Chave</div>
+        <div class="bl"><span class="sw" style="background:#bcdcff"></span> Atividades-Chave</div>
+        <div class="bl"><span class="sw" style="background:#ffdca6"></span> Parcerias-Chave</div>
+        <div class="bl"><span class="sw" style="background:#d8dde3"></span> Estrutura de Custos</div>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <h2><span class="badge">PRA QUEM</span> Para quem é</h2>
+      <p>Para empreendedores, infoprodutores, prestadores de serviço, criadores de conteúdo, coaches e donos de pequenos negócios que querem <strong>clarear o próprio modelo de negócio</strong>, validar uma ideia nova, planejar um lançamento ou apresentar o negócio para sócios e parceiros — sem precisar de planilhas complexas ou consultoria cara.</p>
+    </div>
+
+    <div class="about-card">
+      <h2><span class="badge">COMO USAR</span> Passo a passo</h2>
+      <ol class="steps">
+        <li><strong>Entre com seu acesso</strong> de membro da Comunidade Maestros da IA (e-mail ou WhatsApp cadastrado).</li>
+        <li><strong>Cole sua chave de IA</strong> (OpenRouter, OpenAI ou Google Gemini). A chave fica só no seu navegador.</li>
+        <li><strong>Descreva a ideia</strong>: o que você vende, para quem, e o tipo de negócio. Escolha o nível de detalhe.</li>
+        <li><strong>Clique em “Gerar meu Canvas”.</strong> A IA preenche os 9 blocos em segundos.</li>
+        <li><strong>Edite os post-its</strong> (clique para escrever, use o + para adicionar, o × para remover) e regenere qualquer bloco isolado com o botão ↻.</li>
+        <li><strong>Salve na biblioteca, gere variações</strong> do modelo e <strong>baixe como imagem (PNG)</strong> ou texto para apresentar.</li>
+      </ol>
+    </div>
+
+    <div class="about-card">
+      <h2><span class="badge">BYOK</span> Sua chave, seus dados</h2>
+      <div class="byok-note">
+        <p><strong>BYOK (Bring Your Own Key):</strong> a ferramenta usa a <strong>sua própria chave de API</strong>. Ela é salva apenas no seu navegador (localStorage) e enviada direto ao provedor de IA que você escolher — <strong>nunca passa pelos nossos servidores</strong>. Você paga só o que consumir, direto no seu provedor. Pode limpar a chave a qualquer momento em “Gerenciar chaves”.</p>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <h2><span class="badge">ACESSO</span> Link da ferramenta</h2>
+      <p>Acesse por:</p>
+      <a class="live-url" href="https://canvasia.maestrosdaia.com" target="_blank" rel="noopener noreferrer">canvasia.maestrosdaia.com →</a>
+    </div>
+
+    <p class="about-foot">
+      Feito com carinho para a comunidade <strong>Maestros da IA</strong> ·
+      <a href="privacy-policy.html">Política de Privacidade</a> ·
+      <a href="data-deletion.html">Exclusão de Dados</a>
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Exclusão de Dados — Canvas de Negócio IA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f6f4'/%3E%3Crect x='5' y='5' width='9' height='9' rx='1.6' fill='%23ffe27a'/%3E%3Crect x='18' y='5' width='9' height='9' rx='1.6' fill='%23bcdcff'/%3E%3Crect x='5' y='18' width='9' height='9' rx='1.6' fill='%23ffc2b2'/%3E%3Crect x='18' y='18' width='9' height='9' rx='1.6' fill='%23cbedac'/%3E%3Ccircle cx='27' cy='5' r='3' fill='%232f6bff'/%3E%3C/svg%3E">
+  <style>
+    .lgpd-wrap { max-width: 540px; margin: 0 auto; padding: 44px 22px 64px; }
+    .back-link { display: inline-block; margin-bottom: 22px; font-size: .9rem; color: var(--marker-ink); text-decoration: none; font-weight: 700; }
+    .back-link:hover { text-decoration: underline; }
+    .lgpd-wrap h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .lgpd-wrap > .subtitle { margin-bottom: 26px; }
+    .form-card { background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .success-message { color: var(--ok); font-size: .9rem; margin-top: 12px; text-align: center; display: none; font-weight: 600; }
+    .error-message.dd { display: none; margin-top: 12px; }
+    .info-box { background: var(--marker-wash); border: 1.5px solid rgba(47,107,255,.25); border-radius: 12px; padding: 16px 18px; margin-top: 22px; }
+    .info-box p { color: var(--ink-soft); font-size: .85rem; margin-bottom: 4px; }
+    .info-box strong { color: var(--ink); }
+    #del-submit { width: 100%; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="lgpd-wrap">
+    <a href="index.html" class="back-link">← Voltar para a ferramenta</a>
+    <h1 class="gradient-text">Solicitar Exclusão de Dados</h1>
+    <p class="subtitle">Em conformidade com a LGPD, você pode solicitar a exclusão dos seus dados pessoais a qualquer momento.</p>
+
+    <div class="form-card">
+      <form id="deletion-form">
+        <div class="form-group">
+          <label for="del-email">Seu e-mail cadastrado</label>
+          <input type="email" id="del-email" placeholder="seu@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="del-phone">Seu WhatsApp (opcional)</label>
+          <input type="tel" id="del-phone" placeholder="11999999999" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="del-reason">Motivo (opcional)</label>
+          <textarea id="del-reason" placeholder="Conte-nos por que deseja excluir seus dados..."></textarea>
+        </div>
+        <button type="submit" id="del-submit" class="btn-primary">
+          <span class="btn-text">Enviar solicitação</span>
+          <span class="btn-loading" style="display:none;">Enviando...</span>
+        </button>
+        <p id="del-error" class="error-message dd"></p>
+        <p id="del-success" class="success-message"></p>
+      </form>
+    </div>
+
+    <div class="info-box">
+      <p><strong>O que acontece após a solicitação:</strong></p>
+      <p>Sua solicitação será processada em até 15 dias úteis. Você receberá confirmação por e-mail quando seus dados forem excluídos. Dúvidas: contato@lyraarte.com</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    document.getElementById('deletion-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var email = document.getElementById('del-email').value.trim();
+      var phone = document.getElementById('del-phone').value.trim();
+      var reason = document.getElementById('del-reason').value.trim();
+      var submitBtn = document.getElementById('del-submit');
+      var errorEl = document.getElementById('del-error');
+      var successEl = document.getElementById('del-success');
+
+      errorEl.style.display = 'none';
+      successEl.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.btn-text').style.display = 'none';
+      submitBtn.querySelector('.btn-loading').style.display = 'inline';
+
+      try {
+        var base = (window.APP_CONFIG && window.APP_CONFIG.n8nWebhookBase) || '';
+        var resp = await fetch(base + '/request-deletion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email.toLowerCase(),
+            phone: phone.replace(/\D/g, ''),
+            reason: reason || null
+          })
+        });
+        var result = {};
+        try { result = await resp.json(); } catch {}
+
+        if (!result.success) {
+          errorEl.textContent = result.error || 'Erro ao enviar. Tente novamente ou entre em contato por e-mail.';
+          errorEl.style.display = 'block';
+        } else {
+          successEl.textContent = 'Solicitação enviada com sucesso! Processaremos em até 15 dias úteis.';
+          successEl.style.display = 'block';
+          document.getElementById('deletion-form').reset();
+        }
+      } catch {
+        errorEl.textContent = 'Erro de conexão. Verifique sua internet e tente novamente.';
+        errorEl.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.querySelector('.btn-text').style.display = 'inline';
+        submitBtn.querySelector('.btn-loading').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

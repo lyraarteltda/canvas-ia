@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — Canvas de Negócio IA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f6f4'/%3E%3Crect x='5' y='5' width='9' height='9' rx='1.6' fill='%23ffe27a'/%3E%3Crect x='18' y='5' width='9' height='9' rx='1.6' fill='%23bcdcff'/%3E%3Crect x='5' y='18' width='9' height='9' rx='1.6' fill='%23ffc2b2'/%3E%3Crect x='18' y='18' width='9' height='9' rx='1.6' fill='%23cbedac'/%3E%3Ccircle cx='27' cy='5' r='3' fill='%232f6bff'/%3E%3C/svg%3E">
+  <style>
+    .pp-wrap { max-width: 720px; margin: 0 auto; padding: 44px 22px 64px; }
+    .back-link { display: inline-block; margin-bottom: 22px; font-size: .9rem; color: var(--marker-ink); text-decoration: none; font-weight: 700; }
+    .back-link:hover { text-decoration: underline; }
+    .pp-wrap h1 { font-size: 1.95rem; margin-bottom: 6px; }
+    .pp-date { color: var(--muted); font-size: .84rem; margin-bottom: 26px; font-family: var(--mono); }
+    .pp-card { background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); }
+    .pp-card h2 { font-size: 1.14rem; margin: 22px 0 10px; }
+    .pp-card h2:first-child { margin-top: 0; }
+    .pp-card p, .pp-card li { color: var(--ink-soft); margin-bottom: 9px; }
+    .pp-card ul { padding-left: 22px; }
+    .pp-card strong { color: var(--ink); }
+    .pp-card a { color: var(--marker-ink); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="pp-wrap">
+    <a href="index.html" class="back-link">← Voltar para a ferramenta</a>
+    <h1 class="gradient-text">Política de Privacidade</h1>
+    <p class="pp-date">Última atualização: 12 de agosto de 2026</p>
+
+    <div class="pp-card">
+      <h2>1. Quem somos</h2>
+      <p>O <strong>Canvas de Negócio IA</strong> é uma ferramenta gratuita disponibilizada para membros da <strong>Comunidade Maestros da IA</strong>. Esta política explica quais dados tratamos e como.</p>
+
+      <h2>2. Dados que coletamos</h2>
+      <ul>
+        <li><strong>E-mail e/ou WhatsApp:</strong> usados <em>apenas</em> para verificar se você é membro ativo da comunidade, no momento do acesso. A verificação acontece em nosso servidor de automação (n8n) — o navegador não acessa nenhum banco de dados diretamente.</li>
+        <li><strong>Chaves de API (BYOK):</strong> ficam salvas <strong>somente no seu navegador</strong> (localStorage). <strong>Nunca são enviadas aos nossos servidores</strong>, nem registradas em logs.</li>
+        <li><strong>Conteúdo dos seus canvases:</strong> o texto que você gera e edita fica salvo apenas no seu navegador. Não guardamos cópia em nossos servidores.</li>
+        <li><strong>Feedback (opcional):</strong> se você enviar feedback, registramos o texto para melhorar a ferramenta.</li>
+      </ul>
+
+      <h2>3. Como usamos os dados</h2>
+      <p>O e-mail/WhatsApp é usado exclusivamente para controle de acesso (confirmar sua adesão à comunidade). Não vendemos, alugamos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
+
+      <h2>4. Inteligência Artificial (BYOK)</h2>
+      <p>As gerações de IA usam <strong>a sua própria chave</strong> de API. Os textos que você envia para gerar o canvas vão <strong>direto do seu navegador para o provedor de IA que você escolher</strong> (OpenRouter, OpenAI ou Google Gemini) e são regidos pela política de privacidade desse provedor. Nós não intermediamos nem armazenamos essas requisições.</p>
+
+      <h2>5. Cookies e armazenamento local</h2>
+      <p>Usamos apenas o <strong>localStorage</strong> do seu navegador para guardar suas chaves, preferências e canvases. Não usamos cookies de rastreamento nem publicidade.</p>
+
+      <h2>6. Seus direitos (LGPD)</h2>
+      <p>Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pela página de <a href="data-deletion.html">Exclusão de Dados</a> ou pelo e-mail abaixo. Como as chaves e canvases ficam só no seu navegador, você pode apagá-los na hora em “Gerenciar chaves” / “Limpar”.</p>
+
+      <h2>7. Segurança</h2>
+      <p>A ferramenta é servida sobre HTTPS, com política de segurança de conteúdo (CSP) e verificação de acesso feita no servidor. As chaves nunca deixam o seu dispositivo.</p>
+
+      <h2>8. Contato</h2>
+      <p>Dúvidas sobre esta política ou seus dados: <a href="mailto:contato@lyraarte.com">contato@lyraarte.com</a>.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>/* gate-bootstrap: capture an early login submit before the remote gate wires up, so the first click is never lost */
+  (function(){function h(e){var f=e.target;if(f&&f.id==='gate-form'&&!window.MembershipGate){e.preventDefault();e.stopImmediatePropagation();window.__gateEarlySubmit=true;}}window.addEventListener('submit',h,true);window.__gateBootstrapDisarm=function(){window.removeEventListener('submit',h,true);};})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas de Negócio IA — Maestros da IA</title>
+  <meta name="description" content="Gere o Business Model Canvas (Canvas de Modelo de Negócio) completo do seu negócio com IA e exporte como imagem.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://gate.maestrosdaia.com">
+  <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f6f4'/%3E%3Crect x='5' y='5' width='9' height='9' rx='1.6' fill='%23ffe27a'/%3E%3Crect x='18' y='5' width='9' height='9' rx='1.6' fill='%23bcdcff'/%3E%3Crect x='5' y='18' width='9' height='9' rx='1.6' fill='%23ffc2b2'/%3E%3Crect x='18' y='18' width='9' height='9' rx='1.6' fill='%23cbedac'/%3E%3Ccircle cx='27' cy='5' r='3' fill='%232f6bff'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <!-- ============================ MEMBERSHIP GATE ============================ -->
+  <div id="gate-screen" class="screen active">
+    <div class="gate-container">
+      <div class="gate-header">
+        <h1 class="gradient-text">Canvas de Negócio IA</h1>
+        <p class="subtitle">Monte o Business Model Canvas completo do seu negócio com IA — e leve a parede de estratégia pronta como imagem.</p>
+        <p class="community-badge">Exclusivo para membros da Comunidade Maestros da IA</p>
+      </div>
+
+      <form id="gate-form" class="gate-form">
+        <div class="form-group">
+          <label for="gate-email">Seu e-mail cadastrado</label>
+          <input type="email" id="gate-email" placeholder="seu@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="gate-phone">Seu WhatsApp (com DDD)</label>
+          <input type="tel" id="gate-phone" placeholder="11999999999" autocomplete="tel">
+        </div>
+        <button type="submit" id="gate-submit" class="btn-primary">
+          <span class="btn-text">Verificar acesso</span>
+          <span class="btn-loading" style="display:none;">Verificando...</span>
+        </button>
+        <p id="gate-error" class="error-message" style="display:none;"></p>
+      </form>
+
+      <div class="marker-tray" aria-hidden="true">
+        <span class="mk b"></span><span class="mk y"></span><span class="mk g"></span><span class="mk r"></span><span class="mk p"></span>
+      </div>
+
+      <p class="gate-footer">Ainda não é membro? <a href="https://comunidade.maestrosdaia.com" target="_blank" rel="noopener noreferrer">Conheça a Comunidade Maestros da IA</a></p>
+    </div>
+  </div>
+
+  <!-- ============================ API KEY SETUP ============================ -->
+  <div id="key-screen" class="screen">
+    <div class="key-container">
+      <h2>Configure sua chave de IA</h2>
+      <p class="subtitle">Suas chaves ficam salvas apenas no seu navegador. Nunca são enviadas para nossos servidores. Use sua própria chave (modelo BYOK).</p>
+
+      <div id="key-inputs" class="key-inputs">
+        <!-- Dynamically populated by api-key-manager.js -->
+      </div>
+
+      <div class="key-model-row" style="margin-top:16px;">
+        <label for="key-model-select">Modelo de IA</label>
+        <select id="key-model-select"></select>
+      </div>
+
+      <div class="key-actions">
+        <button id="key-continue" class="btn-primary" disabled>Abrir o Canvas</button>
+        <button id="key-skip" class="btn-secondary">Pular por enquanto</button>
+      </div>
+
+      <details class="key-info">
+        <summary>Como consigo uma chave de API?</summary>
+        <div class="key-info-content">
+          <p><strong>OpenRouter</strong> (recomendado — uma chave, todos os modelos): <code>openrouter.ai/keys</code></p>
+          <p><strong>OpenAI:</strong> <code>platform.openai.com/api-keys</code></p>
+          <p><strong>Google (Gemini):</strong> <code>aistudio.google.com/apikey</code> (tem camada gratuita)</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============================ MAIN APPLICATION ============================ -->
+  <div id="app-screen" class="screen">
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="app-title">Canvas de Negócio <span class="dot">IA</span></h1>
+      </div>
+      <div class="header-right">
+        <button id="library-btn" class="btn-icon" title="Biblioteca de canvases" aria-label="Biblioteca">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+        <a href="about.html" class="btn-icon" title="Sobre esta ferramenta" aria-label="Sobre">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </a>
+        <button id="manage-keys-btn" class="btn-icon" title="Gerenciar chaves de API" aria-label="Chaves">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        </button>
+        <button id="logout-btn" class="btn-icon" title="Sair" aria-label="Sair">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="studio">
+        <!-- BRIEF PANEL -->
+        <aside class="panel brief-panel">
+          <div class="panel-title"><span class="idx">BRIEFING</span> Seu negócio</div>
+          <p class="panel-sub">Descreva a ideia. A IA preenche os 9 blocos do Canvas.</p>
+
+          <div class="field">
+            <label for="in-nome">Nome do negócio / produto <span class="hint">(opcional)</span></label>
+            <input type="text" id="in-nome" placeholder="Ex.: Ateliê da Ana, MentorIA, Loja Verde…">
+          </div>
+
+          <div class="field">
+            <label for="in-ideia">O que você vende / a ideia</label>
+            <textarea id="in-ideia" placeholder="Ex.: Mentoria em grupo para confeiteiras que querem vender bolos por encomenda pelo Instagram, com aulas ao vivo e comunidade no WhatsApp."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="in-publico">Para quem é <span class="hint">(opcional)</span></label>
+            <input type="text" id="in-publico" placeholder="Ex.: confeiteiras iniciantes, 25–45 anos">
+          </div>
+
+          <div class="field">
+            <label>Tipo de negócio</label>
+            <div class="chips" id="chips-tipo">
+              <span class="chip active" data-val="Infoproduto/mentoria">Infoproduto</span>
+              <span class="chip" data-val="Prestação de serviço">Serviço</span>
+              <span class="chip" data-val="E-commerce/loja">E-commerce</span>
+              <span class="chip" data-val="SaaS/software">SaaS</span>
+              <span class="chip" data-val="Consultoria">Consultoria</span>
+              <span class="chip" data-val="Assinatura/recorrência">Assinatura</span>
+              <span class="chip" data-val="Marketplace">Marketplace</span>
+              <span class="chip" data-val="Negócio físico/local">Físico/Local</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Nível de detalhe</label>
+            <div class="chips" id="chips-detalhe">
+              <span class="chip" data-val="enxuto">Enxuto</span>
+              <span class="chip active" data-val="equilibrado">Equilibrado</span>
+              <span class="chip" data-val="detalhado">Detalhado</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="model-select">Modelo de IA</label>
+            <select id="model-select"></select>
+          </div>
+
+          <button id="generate-btn" class="btn-primary">
+            <span class="gen-text">Gerar meu Canvas</span>
+            <span class="gen-loading" style="display:none;">Gerando…</span>
+          </button>
+          <div class="brief-actions">
+            <button id="variant-btn" class="btn-secondary" title="Gerar um modelo de negócio alternativo">Nova variação</button>
+            <button id="clear-btn" class="btn-secondary">Limpar</button>
+          </div>
+        </aside>
+
+        <!-- BOARD -->
+        <section class="board-wrap">
+          <div id="board-toolbar" class="board-toolbar" style="display:none;">
+            <div class="bt-title"><span class="name" id="bt-name">Canvas</span></div>
+            <button id="save-btn" class="btn-secondary" title="Salvar na biblioteca">Salvar</button>
+            <button id="export-txt-btn" class="btn-secondary" title="Baixar como texto">Texto</button>
+            <button id="export-png-btn" class="btn-primary" title="Baixar como imagem (PNG)">Baixar PNG</button>
+          </div>
+
+          <div id="model-summary" class="model-summary" style="display:none;">
+            <span class="ms-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+            <span class="ms-txt" id="ms-txt"></span>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <svg class="es-glyph" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="8" y="14" width="80" height="60" rx="6" fill="#fff" stroke="#c7cbc3" stroke-width="2.5"/>
+              <rect x="16" y="22" width="20" height="16" rx="2" fill="#ffe27a"/>
+              <rect x="40" y="22" width="18" height="16" rx="2" fill="#bcdcff"/>
+              <rect x="62" y="22" width="18" height="16" rx="2" fill="#cbedac"/>
+              <rect x="16" y="42" width="26" height="14" rx="2" fill="#ffc2b2"/>
+              <rect x="46" y="42" width="34" height="14" rx="2" fill="#dcc9ff"/>
+              <rect x="16" y="60" width="30" height="8" rx="2" fill="#d8dde3"/>
+              <rect x="50" y="60" width="30" height="8" rx="2" fill="#ffd0e0"/>
+              <path d="M70 74l10 12 4-16z" fill="#2f6bff"/>
+            </svg>
+            <h3>Sua parede de estratégia começa aqui</h3>
+            <p>Preencha o briefing ao lado e clique em <strong>Gerar meu Canvas</strong>. A IA monta os 9 blocos do Business Model Canvas — e você edita cada post-it na hora.</p>
+          </div>
+
+          <div id="loading-state" class="loading-state" style="display:none;">
+            <div class="marker-loader"></div>
+            <h3 id="loading-title">Rascunhando seu Canvas…</h3>
+            <p>Estruturando os 9 blocos do modelo de negócio.</p>
+          </div>
+
+          <div id="bmc" class="bmc" style="display:none;" aria-label="Business Model Canvas"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Feito com carinho para a comunidade <strong>Maestros da IA</strong></p>
+      <p class="footer-links">
+        <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+        <span class="footer-sep">·</span>
+        <a href="data-deletion.html" target="_blank" rel="noopener noreferrer">Solicitar Exclusão de Dados</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- ============================ API Key Manager Modal ============================ -->
+  <div id="key-modal" class="modal" style="display:none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Gerenciar Chaves de API</h3>
+        <button id="modal-close" class="btn-icon">&times;</button>
+      </div>
+      <div id="modal-key-inputs" class="key-inputs"></div>
+      <div class="modal-model-row" style="margin-top:14px;">
+        <label for="model-select-modal">Modelo de IA</label>
+        <select id="model-select-modal"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-save" class="btn-primary">Salvar</button>
+        <button id="modal-clear" class="btn-danger">Limpar todas as chaves</button>
+      </div>
+      <p class="modal-note">As chaves ficam só no seu navegador (localStorage). Nunca tocam nossos servidores.</p>
+    </div>
+  </div>
+
+  <!-- ============================ Library Modal ============================ -->
+  <div id="lib-modal" class="modal" style="display:none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Biblioteca de canvases</h3>
+        <button id="lib-close" class="btn-icon">&times;</button>
+      </div>
+      <div id="lib-list" class="lib-list"></div>
+      <p class="modal-note">Seus canvases salvos ficam apenas neste navegador.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="kill-switch.js"></script>
+  <script src="rate-limiter.js"></script>
+  <script src="https://gate.maestrosdaia.com/v1/membership-gate.js"></script>
+  <script src="api-key-manager.js"></script>
+  <script src="feedback-widget.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
